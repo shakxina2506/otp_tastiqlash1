@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>salom xush kelibsiz </p>
+{% if user.is_authenticated %}
+<p>Tizim ichiga kirdingiz</p>
+<form action="{% url 'logout' %}" method="post" >
+    {% csrf_token %}
+    <a href="{% url 'post' %}">Bu yerda post bor </a><br>
+    <a href="{% url 'feedback' %}"> feedback yozish  </a><hr>
+    <button type="submit">tizimdan chiqsh</button>
+</form>
+{% else %}
+<p>Siz tizimda emassiz! Quyidagi havoladan foydalaning</p>
+<a href="{% url 'login' %}">Tizimga Kirish</a>
+<p>Agar akkountingiz bolmasa :</p><a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+{% endif %}<br>
+</body>
+</html>
